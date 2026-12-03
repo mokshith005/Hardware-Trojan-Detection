@@ -1,0 +1,327 @@
+{
+  "file": "data\\extracted\\RS232-T100\\RS232-T100\\src\\uart.v",
+  "language": "Verilog",
+  "nodes": [
+    {
+      "id": "module:uart",
+      "type": "module",
+      "name": "uart"
+    },
+    {
+      "id": "port:uart:sys_clk",
+      "type": "port",
+      "name": "sys_clk",
+      "direction": "input",
+      "width": ""
+    },
+    {
+      "id": "port:uart:sys_rst_l",
+      "type": "port",
+      "name": "sys_rst_l",
+      "direction": "input",
+      "width": ""
+    },
+    {
+      "id": "port:uart:uart_XMIT_dataH",
+      "type": "port",
+      "name": "uart_XMIT_dataH",
+      "direction": "output",
+      "width": ""
+    },
+    {
+      "id": "port:uart:xmitH",
+      "type": "port",
+      "name": "xmitH",
+      "direction": "input",
+      "width": ""
+    },
+    {
+      "id": "port:uart:xmit_dataH",
+      "type": "port",
+      "name": "xmit_dataH",
+      "direction": "input",
+      "width": "[7:0]"
+    },
+    {
+      "id": "port:uart:xmit_doneH",
+      "type": "port",
+      "name": "xmit_doneH",
+      "direction": "output",
+      "width": ""
+    },
+    {
+      "id": "port:uart:uart_REC_dataH",
+      "type": "port",
+      "name": "uart_REC_dataH",
+      "direction": "input",
+      "width": ""
+    },
+    {
+      "id": "port:uart:rec_dataH",
+      "type": "port",
+      "name": "rec_dataH",
+      "direction": "output",
+      "width": "[7:0]"
+    },
+    {
+      "id": "port:uart:rec_readyH",
+      "type": "port",
+      "name": "rec_readyH",
+      "direction": "output",
+      "width": ""
+    },
+    {
+      "id": "signal:uart:rec_dataH",
+      "type": "signal",
+      "name": "rec_dataH",
+      "width": "[7:0]"
+    },
+    {
+      "id": "signal:uart:rec_dataH_temp",
+      "type": "signal",
+      "name": "rec_dataH_temp",
+      "width": "[7:0]"
+    },
+    {
+      "id": "signal:uart:rec_dataH_rec",
+      "type": "signal",
+      "name": "rec_dataH_rec",
+      "width": "[7:0]"
+    },
+    {
+      "id": "signal:uart:rec_readyH",
+      "type": "signal",
+      "name": "rec_readyH",
+      "width": ""
+    },
+    {
+      "id": "instance:uart:iXMIT",
+      "type": "instance",
+      "name": "iXMIT",
+      "module": "u_xmit",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:sys_clk",
+      "type": "instance",
+      "name": "sys_clk",
+      "module": "u_xmit",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:sys_rst_l",
+      "type": "instance",
+      "name": "sys_rst_l",
+      "module": "u_xmit",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:uart_xmitH",
+      "type": "instance",
+      "name": "uart_xmitH",
+      "module": "u_xmit",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:xmitH",
+      "type": "instance",
+      "name": "xmitH",
+      "module": "u_xmit",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:xmit_dataH",
+      "type": "instance",
+      "name": "xmit_dataH",
+      "module": "u_xmit",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:xmit_doneH",
+      "type": "instance",
+      "name": "xmit_doneH",
+      "module": "u_xmit",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:iRECEIVER",
+      "type": "instance",
+      "name": "iRECEIVER",
+      "module": "u_rec",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:uart_dataH",
+      "type": "instance",
+      "name": "uart_dataH",
+      "module": "u_rec",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:rec_dataH",
+      "type": "instance",
+      "name": "rec_dataH",
+      "module": "u_rec",
+      "instance_type": null
+    },
+    {
+      "id": "instance:uart:rec_readyH",
+      "type": "instance",
+      "name": "rec_readyH",
+      "module": "u_rec",
+      "instance_type": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "module:uart",
+      "target": "port:uart:sys_clk",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:uart",
+      "target": "port:uart:sys_rst_l",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:uart",
+      "target": "port:uart:uart_XMIT_dataH",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:uart",
+      "target": "port:uart:xmitH",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:uart",
+      "target": "port:uart:xmit_dataH",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:uart",
+      "target": "port:uart:xmit_doneH",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:uart",
+      "target": "port:uart:uart_REC_dataH",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:uart",
+      "target": "port:uart:rec_dataH",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:uart",
+      "target": "port:uart:rec_readyH",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:uart",
+      "target": "signal:uart:rec_dataH",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:uart",
+      "target": "signal:uart:rec_dataH_temp",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:uart",
+      "target": "signal:uart:rec_dataH_rec",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:uart",
+      "target": "signal:uart:rec_readyH",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:iXMIT",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "port:uart:uart_XMIT_dataH",
+      "target": "instance:uart:iXMIT",
+      "type": "instance_connection"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:sys_clk",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:sys_rst_l",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:uart_xmitH",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:xmitH",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:xmit_dataH",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:xmit_doneH",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:iRECEIVER",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:uart:rec_dataH_rec",
+      "target": "instance:uart:iRECEIVER",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:uart:rec_readyH",
+      "target": "instance:uart:iRECEIVER",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "port:uart:uart_REC_dataH",
+      "target": "instance:uart:iRECEIVER",
+      "type": "instance_connection"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:uart_dataH",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:rec_dataH",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:uart:rec_dataH_rec",
+      "target": "instance:uart:rec_dataH",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:uart",
+      "target": "instance:uart:rec_readyH",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:uart:rec_readyH",
+      "target": "instance:uart:rec_readyH",
+      "type": "signal_to_instance"
+    }
+  ]
+}

@@ -1,0 +1,1626 @@
+{
+  "file": "data\\extracted\\AES-T100\\AES-T100\\src\\TjIn\\aes_128.v",
+  "language": "Verilog",
+  "nodes": [
+    {
+      "id": "module:aes_128",
+      "type": "module",
+      "name": "aes_128"
+    },
+    {
+      "id": "port:aes_128:clk",
+      "type": "port",
+      "name": "clk",
+      "direction": "input",
+      "width": ""
+    },
+    {
+      "id": "port:aes_128:state",
+      "type": "port",
+      "name": "state",
+      "direction": "input",
+      "width": "[127:0]"
+    },
+    {
+      "id": "port:aes_128:key",
+      "type": "port",
+      "name": "key",
+      "direction": "input",
+      "width": "[127:0]"
+    },
+    {
+      "id": "port:aes_128:out",
+      "type": "port",
+      "name": "out",
+      "direction": "output",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s0",
+      "type": "signal",
+      "name": "s0",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k0",
+      "type": "signal",
+      "name": "k0",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s1",
+      "type": "signal",
+      "name": "s1",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s2",
+      "type": "signal",
+      "name": "s2",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s3",
+      "type": "signal",
+      "name": "s3",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s4",
+      "type": "signal",
+      "name": "s4",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s5",
+      "type": "signal",
+      "name": "s5",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s6",
+      "type": "signal",
+      "name": "s6",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s7",
+      "type": "signal",
+      "name": "s7",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s8",
+      "type": "signal",
+      "name": "s8",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:s9",
+      "type": "signal",
+      "name": "s9",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k1",
+      "type": "signal",
+      "name": "k1",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k2",
+      "type": "signal",
+      "name": "k2",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k3",
+      "type": "signal",
+      "name": "k3",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k4",
+      "type": "signal",
+      "name": "k4",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k5",
+      "type": "signal",
+      "name": "k5",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k6",
+      "type": "signal",
+      "name": "k6",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k7",
+      "type": "signal",
+      "name": "k7",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k8",
+      "type": "signal",
+      "name": "k8",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k9",
+      "type": "signal",
+      "name": "k9",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k0b",
+      "type": "signal",
+      "name": "k0b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k1b",
+      "type": "signal",
+      "name": "k1b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k2b",
+      "type": "signal",
+      "name": "k2b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k3b",
+      "type": "signal",
+      "name": "k3b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k4b",
+      "type": "signal",
+      "name": "k4b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k5b",
+      "type": "signal",
+      "name": "k5b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k6b",
+      "type": "signal",
+      "name": "k6b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k7b",
+      "type": "signal",
+      "name": "k7b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k8b",
+      "type": "signal",
+      "name": "k8b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:aes_128:k9b",
+      "type": "signal",
+      "name": "k9b",
+      "width": "[127:0]"
+    },
+    {
+      "id": "instance:aes_128:a1",
+      "type": "instance",
+      "name": "a1",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:a2",
+      "type": "instance",
+      "name": "a2",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:a3",
+      "type": "instance",
+      "name": "a3",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:a4",
+      "type": "instance",
+      "name": "a4",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:a5",
+      "type": "instance",
+      "name": "a5",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:a6",
+      "type": "instance",
+      "name": "a6",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:a7",
+      "type": "instance",
+      "name": "a7",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:a8",
+      "type": "instance",
+      "name": "a8",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:a9",
+      "type": "instance",
+      "name": "a9",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:a10",
+      "type": "instance",
+      "name": "a10",
+      "module": "expand_key_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:r1",
+      "type": "instance",
+      "name": "r1",
+      "module": "one_round",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:r2",
+      "type": "instance",
+      "name": "r2",
+      "module": "one_round",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:r3",
+      "type": "instance",
+      "name": "r3",
+      "module": "one_round",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:r4",
+      "type": "instance",
+      "name": "r4",
+      "module": "one_round",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:r5",
+      "type": "instance",
+      "name": "r5",
+      "module": "one_round",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:r6",
+      "type": "instance",
+      "name": "r6",
+      "module": "one_round",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:r7",
+      "type": "instance",
+      "name": "r7",
+      "module": "one_round",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:r8",
+      "type": "instance",
+      "name": "r8",
+      "module": "one_round",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:r9",
+      "type": "instance",
+      "name": "r9",
+      "module": "one_round",
+      "instance_type": null
+    },
+    {
+      "id": "instance:aes_128:rf",
+      "type": "instance",
+      "name": "rf",
+      "module": "final_round",
+      "instance_type": null
+    },
+    {
+      "id": "module:expand_key_128",
+      "type": "module",
+      "name": "expand_key_128"
+    },
+    {
+      "id": "port:expand_key_128:clk",
+      "type": "port",
+      "name": "clk",
+      "direction": "input",
+      "width": ""
+    },
+    {
+      "id": "port:expand_key_128:in",
+      "type": "port",
+      "name": "in",
+      "direction": "input",
+      "width": "[127:0]"
+    },
+    {
+      "id": "port:expand_key_128:out_1",
+      "type": "port",
+      "name": "out_1",
+      "direction": "output",
+      "width": "[127:0]"
+    },
+    {
+      "id": "port:expand_key_128:out_2",
+      "type": "port",
+      "name": "out_2",
+      "direction": "output",
+      "width": "[127:0]"
+    },
+    {
+      "id": "port:expand_key_128:rcon",
+      "type": "port",
+      "name": "rcon",
+      "direction": "input",
+      "width": "[7:0]"
+    },
+    {
+      "id": "signal:expand_key_128:out_1",
+      "type": "signal",
+      "name": "out_1",
+      "width": "[127:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k0",
+      "type": "signal",
+      "name": "k0",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k1",
+      "type": "signal",
+      "name": "k1",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k2",
+      "type": "signal",
+      "name": "k2",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k3",
+      "type": "signal",
+      "name": "k3",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:v0",
+      "type": "signal",
+      "name": "v0",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:v1",
+      "type": "signal",
+      "name": "v1",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:v2",
+      "type": "signal",
+      "name": "v2",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:v3",
+      "type": "signal",
+      "name": "v3",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k0a",
+      "type": "signal",
+      "name": "k0a",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k1a",
+      "type": "signal",
+      "name": "k1a",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k2a",
+      "type": "signal",
+      "name": "k2a",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k3a",
+      "type": "signal",
+      "name": "k3a",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k0b",
+      "type": "signal",
+      "name": "k0b",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k1b",
+      "type": "signal",
+      "name": "k1b",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k2b",
+      "type": "signal",
+      "name": "k2b",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k3b",
+      "type": "signal",
+      "name": "k3b",
+      "width": "[31:0]"
+    },
+    {
+      "id": "signal:expand_key_128:k4a",
+      "type": "signal",
+      "name": "k4a",
+      "width": "[31:0]"
+    },
+    {
+      "id": "instance:expand_key_128:S4_0",
+      "type": "instance",
+      "name": "S4_0",
+      "module": "S4",
+      "instance_type": null
+    },
+    {
+      "id": "assignment:expand_key_128:0",
+      "type": "assignment",
+      "target": "{k0, k1, k2, k3}",
+      "expression": "in"
+    },
+    {
+      "id": "assignment:expand_key_128:1",
+      "type": "assignment",
+      "target": "v0",
+      "expression": "{k0[31:24] ^ rcon, k0[23:0]}"
+    },
+    {
+      "id": "operator:expand_key_128:1:0",
+      "type": "operator",
+      "operator": "xor"
+    },
+    {
+      "id": "assignment:expand_key_128:2",
+      "type": "assignment",
+      "target": "v1",
+      "expression": "v0 ^ k1"
+    },
+    {
+      "id": "operator:expand_key_128:2:0",
+      "type": "operator",
+      "operator": "xor"
+    },
+    {
+      "id": "assignment:expand_key_128:3",
+      "type": "assignment",
+      "target": "v2",
+      "expression": "v1 ^ k2"
+    },
+    {
+      "id": "operator:expand_key_128:3:0",
+      "type": "operator",
+      "operator": "xor"
+    },
+    {
+      "id": "assignment:expand_key_128:4",
+      "type": "assignment",
+      "target": "v3",
+      "expression": "v2 ^ k3"
+    },
+    {
+      "id": "operator:expand_key_128:4:0",
+      "type": "operator",
+      "operator": "xor"
+    },
+    {
+      "id": "assignment:expand_key_128:5",
+      "type": "assignment",
+      "target": "k0b",
+      "expression": "k0a ^ k4a"
+    },
+    {
+      "id": "operator:expand_key_128:5:0",
+      "type": "operator",
+      "operator": "xor"
+    },
+    {
+      "id": "assignment:expand_key_128:6",
+      "type": "assignment",
+      "target": "k1b",
+      "expression": "k1a ^ k4a"
+    },
+    {
+      "id": "operator:expand_key_128:6:0",
+      "type": "operator",
+      "operator": "xor"
+    },
+    {
+      "id": "assignment:expand_key_128:7",
+      "type": "assignment",
+      "target": "k2b",
+      "expression": "k2a ^ k4a"
+    },
+    {
+      "id": "operator:expand_key_128:7:0",
+      "type": "operator",
+      "operator": "xor"
+    },
+    {
+      "id": "assignment:expand_key_128:8",
+      "type": "assignment",
+      "target": "k3b",
+      "expression": "k3a ^ k4a"
+    },
+    {
+      "id": "operator:expand_key_128:8:0",
+      "type": "operator",
+      "operator": "xor"
+    },
+    {
+      "id": "assignment:expand_key_128:9",
+      "type": "assignment",
+      "target": "out_2",
+      "expression": "{k0b, k1b, k2b, k3b}"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module:aes_128",
+      "target": "port:aes_128:clk",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "port:aes_128:state",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "port:aes_128:key",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "port:aes_128:out",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s0",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k0",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s1",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s2",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s3",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s4",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s5",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s6",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s7",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s8",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:s9",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k1",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k2",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k3",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k4",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k5",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k6",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k7",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k8",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k9",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k0b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k1b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k2b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k3b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k4b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k5b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k6b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k7b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k8b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "signal:aes_128:k9b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a1",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k0",
+      "target": "instance:aes_128:a1",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k1",
+      "target": "instance:aes_128:a1",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k0b",
+      "target": "instance:aes_128:a1",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a2",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k1",
+      "target": "instance:aes_128:a2",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k2",
+      "target": "instance:aes_128:a2",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k1b",
+      "target": "instance:aes_128:a2",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a3",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k2",
+      "target": "instance:aes_128:a3",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k3",
+      "target": "instance:aes_128:a3",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k2b",
+      "target": "instance:aes_128:a3",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a4",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k3",
+      "target": "instance:aes_128:a4",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k4",
+      "target": "instance:aes_128:a4",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k3b",
+      "target": "instance:aes_128:a4",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a5",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k4",
+      "target": "instance:aes_128:a5",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k5",
+      "target": "instance:aes_128:a5",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k4b",
+      "target": "instance:aes_128:a5",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a6",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k5",
+      "target": "instance:aes_128:a6",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k6",
+      "target": "instance:aes_128:a6",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k5b",
+      "target": "instance:aes_128:a6",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a7",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k6",
+      "target": "instance:aes_128:a7",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k7",
+      "target": "instance:aes_128:a7",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k6b",
+      "target": "instance:aes_128:a7",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a8",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k7",
+      "target": "instance:aes_128:a8",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k8",
+      "target": "instance:aes_128:a8",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k7b",
+      "target": "instance:aes_128:a8",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a9",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k8",
+      "target": "instance:aes_128:a9",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k9",
+      "target": "instance:aes_128:a9",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k8b",
+      "target": "instance:aes_128:a9",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:a10",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k9",
+      "target": "instance:aes_128:a10",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k9b",
+      "target": "instance:aes_128:a10",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:r1",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s0",
+      "target": "instance:aes_128:r1",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k0b",
+      "target": "instance:aes_128:r1",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s1",
+      "target": "instance:aes_128:r1",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:r2",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s1",
+      "target": "instance:aes_128:r2",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k1b",
+      "target": "instance:aes_128:r2",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s2",
+      "target": "instance:aes_128:r2",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:r3",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s2",
+      "target": "instance:aes_128:r3",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k2b",
+      "target": "instance:aes_128:r3",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s3",
+      "target": "instance:aes_128:r3",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:r4",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s3",
+      "target": "instance:aes_128:r4",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k3b",
+      "target": "instance:aes_128:r4",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s4",
+      "target": "instance:aes_128:r4",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:r5",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s4",
+      "target": "instance:aes_128:r5",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k4b",
+      "target": "instance:aes_128:r5",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s5",
+      "target": "instance:aes_128:r5",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:r6",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s5",
+      "target": "instance:aes_128:r6",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k5b",
+      "target": "instance:aes_128:r6",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s6",
+      "target": "instance:aes_128:r6",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:r7",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s6",
+      "target": "instance:aes_128:r7",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k6b",
+      "target": "instance:aes_128:r7",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s7",
+      "target": "instance:aes_128:r7",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:r8",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s7",
+      "target": "instance:aes_128:r8",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k7b",
+      "target": "instance:aes_128:r8",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s8",
+      "target": "instance:aes_128:r8",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:r9",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s8",
+      "target": "instance:aes_128:r9",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k8b",
+      "target": "instance:aes_128:r9",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s9",
+      "target": "instance:aes_128:r9",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:aes_128",
+      "target": "instance:aes_128:rf",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:aes_128:s9",
+      "target": "instance:aes_128:rf",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:aes_128:k9b",
+      "target": "instance:aes_128:rf",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "port:expand_key_128:clk",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "port:expand_key_128:in",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "port:expand_key_128:out_1",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "port:expand_key_128:out_2",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "port:expand_key_128:rcon",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:out_1",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k0",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k1",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k2",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k3",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:v0",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:v1",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:v2",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:v3",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k0a",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k1a",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k2a",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k3a",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k0b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k1b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k2b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k3b",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "signal:expand_key_128:k4a",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "instance:expand_key_128:S4_0",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:expand_key_128:k3",
+      "target": "instance:expand_key_128:S4_0",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:expand_key_128:k4a",
+      "target": "instance:expand_key_128:S4_0",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:0",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:0",
+      "target": "signal:expand_key_128:k0",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "assignment:expand_key_128:0",
+      "target": "signal:expand_key_128:k1",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "assignment:expand_key_128:0",
+      "target": "signal:expand_key_128:k2",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "assignment:expand_key_128:0",
+      "target": "signal:expand_key_128:k3",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:1",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:1",
+      "target": "signal:expand_key_128:v0",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:expand_key_128:k0",
+      "target": "assignment:expand_key_128:1",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:1",
+      "target": "operator:expand_key_128:1:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:2",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:2",
+      "target": "signal:expand_key_128:v1",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:expand_key_128:v0",
+      "target": "assignment:expand_key_128:2",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k1",
+      "target": "assignment:expand_key_128:2",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:2",
+      "target": "operator:expand_key_128:2:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:3",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:3",
+      "target": "signal:expand_key_128:v2",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:expand_key_128:v1",
+      "target": "assignment:expand_key_128:3",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k2",
+      "target": "assignment:expand_key_128:3",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:3",
+      "target": "operator:expand_key_128:3:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:4",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:4",
+      "target": "signal:expand_key_128:v3",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:expand_key_128:v2",
+      "target": "assignment:expand_key_128:4",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k3",
+      "target": "assignment:expand_key_128:4",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:4",
+      "target": "operator:expand_key_128:4:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:5",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:5",
+      "target": "signal:expand_key_128:k0b",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:expand_key_128:k0a",
+      "target": "assignment:expand_key_128:5",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k4a",
+      "target": "assignment:expand_key_128:5",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:5",
+      "target": "operator:expand_key_128:5:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:6",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:6",
+      "target": "signal:expand_key_128:k1b",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:expand_key_128:k1a",
+      "target": "assignment:expand_key_128:6",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k4a",
+      "target": "assignment:expand_key_128:6",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:6",
+      "target": "operator:expand_key_128:6:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:7",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:7",
+      "target": "signal:expand_key_128:k2b",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:expand_key_128:k2a",
+      "target": "assignment:expand_key_128:7",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k4a",
+      "target": "assignment:expand_key_128:7",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:7",
+      "target": "operator:expand_key_128:7:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:8",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:8",
+      "target": "signal:expand_key_128:k3b",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:expand_key_128:k3a",
+      "target": "assignment:expand_key_128:8",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k4a",
+      "target": "assignment:expand_key_128:8",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:expand_key_128:8",
+      "target": "operator:expand_key_128:8:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:expand_key_128",
+      "target": "assignment:expand_key_128:9",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k0b",
+      "target": "assignment:expand_key_128:9",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k1b",
+      "target": "assignment:expand_key_128:9",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k2b",
+      "target": "assignment:expand_key_128:9",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k3b",
+      "target": "assignment:expand_key_128:9",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:expand_key_128:k0",
+      "target": "signal:expand_key_128:v0",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:v0",
+      "target": "signal:expand_key_128:v1",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k1",
+      "target": "signal:expand_key_128:v1",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:v1",
+      "target": "signal:expand_key_128:v2",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k2",
+      "target": "signal:expand_key_128:v2",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:v2",
+      "target": "signal:expand_key_128:v3",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k3",
+      "target": "signal:expand_key_128:v3",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k0a",
+      "target": "signal:expand_key_128:k0b",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k4a",
+      "target": "signal:expand_key_128:k0b",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k1a",
+      "target": "signal:expand_key_128:k1b",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k4a",
+      "target": "signal:expand_key_128:k1b",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k2a",
+      "target": "signal:expand_key_128:k2b",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k4a",
+      "target": "signal:expand_key_128:k2b",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k3a",
+      "target": "signal:expand_key_128:k3b",
+      "type": "dependency"
+    },
+    {
+      "source": "signal:expand_key_128:k4a",
+      "target": "signal:expand_key_128:k3b",
+      "type": "dependency"
+    }
+  ]
+}

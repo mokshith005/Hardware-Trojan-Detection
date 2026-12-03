@@ -1,0 +1,3 @@
+Design,Actual,Predicted,Confidence,Result,Model
+PIC Clean,Clean,Clean,0.7469,Correct,PIC-specific Classifier
+PIC Trojan,Trojan,Trojan,0.9792,Correct,PIC-specific Classifier

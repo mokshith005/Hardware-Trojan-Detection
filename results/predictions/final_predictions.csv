@@ -1,0 +1,5 @@
+Design,Actual,Predicted,Confidence,Result,Model
+AES Clean,Clean,Clean,0.9793,Correct,Original AES Classifier
+AES Trojan,Trojan,Trojan,0.9995,Correct,Original AES Classifier
+PIC Clean,Clean,Clean,0.7469,Correct,PIC-specific Classifier
+PIC Trojan,Trojan,Trojan,0.9792,Correct,PIC-specific Classifier

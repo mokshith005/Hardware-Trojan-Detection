@@ -1,0 +1,109 @@
+{
+  "file": "data\\extracted\\AES-T100\\AES-T100\\src\\TjIn\\top.v",
+  "language": "Verilog",
+  "nodes": [
+    {
+      "id": "module:top",
+      "type": "module",
+      "name": "top"
+    },
+    {
+      "id": "port:top:clk",
+      "type": "port",
+      "name": "clk",
+      "direction": "input",
+      "width": ""
+    },
+    {
+      "id": "port:top:rst",
+      "type": "port",
+      "name": "rst",
+      "direction": "input",
+      "width": ""
+    },
+    {
+      "id": "port:top:state",
+      "type": "port",
+      "name": "state",
+      "direction": "input",
+      "width": "[127:0]"
+    },
+    {
+      "id": "port:top:key",
+      "type": "port",
+      "name": "key",
+      "direction": "input",
+      "width": "[127:0]"
+    },
+    {
+      "id": "port:top:out",
+      "type": "port",
+      "name": "out",
+      "direction": "output",
+      "width": "[127:0]"
+    },
+    {
+      "id": "port:top:Capacitance",
+      "type": "port",
+      "name": "Capacitance",
+      "direction": "output",
+      "width": "[63:0]"
+    },
+    {
+      "id": "instance:top:AES",
+      "type": "instance",
+      "name": "AES",
+      "module": "aes_128",
+      "instance_type": null
+    },
+    {
+      "id": "instance:top:Trojan",
+      "type": "instance",
+      "name": "Trojan",
+      "module": "TSC",
+      "instance_type": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "module:top",
+      "target": "port:top:clk",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:top",
+      "target": "port:top:rst",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:top",
+      "target": "port:top:state",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:top",
+      "target": "port:top:key",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:top",
+      "target": "port:top:out",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:top",
+      "target": "port:top:Capacitance",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:top",
+      "target": "instance:top:AES",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "module:top",
+      "target": "instance:top:Trojan",
+      "type": "module_to_instance"
+    }
+  ]
+}

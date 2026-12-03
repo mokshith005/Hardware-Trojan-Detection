@@ -1,0 +1,27 @@
+{
+    "project": "Spec-Graph Contrastive Learning for Early Detection of Hardware Trojans in Open-Source RTL Designs",
+    "label_mapping": {
+        "Normal": 0,
+        "Trojan": 1
+    },
+    "graphs": [
+        {
+            "file": "data\\processed\\AES-T100-TSC_pyg.pt",
+            "benchmark": "AES-T100-TSC",
+            "label": 1,
+            "class": "Trojan",
+            "num_nodes": 87,
+            "num_edges": 214,
+            "num_features": 32
+        },
+        {
+            "file": "data\\processed\\RS232-T100-u_rec_pyg.pt",
+            "benchmark": "RS232-T100-u_rec",
+            "label": 1,
+            "class": "Trojan",
+            "num_nodes": 50,
+            "num_edges": 80,
+            "num_features": 32
+        }
+    ]
+}

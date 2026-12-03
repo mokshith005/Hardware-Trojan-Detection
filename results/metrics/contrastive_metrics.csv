@@ -1,0 +1,7 @@
+Pair,Cosine_Similarity
+AES Clean - AES Trojan,0.219925
+AES Clean - PIC Clean,0.887061
+AES Clean - PIC Trojan,0.845102
+AES Trojan - PIC Clean,0.398839
+AES Trojan - PIC Trojan,0.512135
+PIC Clean - PIC Trojan,0.984268

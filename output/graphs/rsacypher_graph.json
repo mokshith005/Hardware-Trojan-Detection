@@ -1,0 +1,1666 @@
+{
+  "file": "data\\extracted\\BasicRSA-T100\\BasicRSA-T100\\src\\rsacypher.vhd",
+  "language": "VHDL",
+  "nodes": [
+    {
+      "id": "module:RSACypher",
+      "type": "module",
+      "name": "RSACypher",
+      "language": "VHDL"
+    },
+    {
+      "id": "parameter:RSACypher:KEYSIZE",
+      "type": "integer",
+      "name": "KEYSIZE",
+      "default": "32"
+    },
+    {
+      "id": "port:RSACypher:indata",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "indata",
+      "direction": "in",
+      "width": null
+    },
+    {
+      "id": "port:RSACypher:inExp",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "inExp",
+      "direction": "in",
+      "width": null
+    },
+    {
+      "id": "port:RSACypher:inMod",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "inMod",
+      "direction": "in",
+      "width": null
+    },
+    {
+      "id": "port:RSACypher:cypher",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "cypher",
+      "direction": "out",
+      "width": null
+    },
+    {
+      "id": "port:RSACypher:clk",
+      "type": "std_logic",
+      "name": "clk",
+      "direction": "in",
+      "width": 1
+    },
+    {
+      "id": "port:RSACypher:ds",
+      "type": "std_logic",
+      "name": "ds",
+      "direction": "in",
+      "width": 1
+    },
+    {
+      "id": "port:RSACypher:reset",
+      "type": "std_logic",
+      "name": "reset",
+      "direction": "in",
+      "width": 1
+    },
+    {
+      "id": "port:RSACypher:ready",
+      "type": "std_logic",
+      "name": "ready",
+      "direction": "out",
+      "width": 1
+    },
+    {
+      "id": "signal:RSACypher:modreg",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "modreg",
+      "width": null
+    },
+    {
+      "id": "signal:RSACypher:root",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "root",
+      "width": null
+    },
+    {
+      "id": "signal:RSACypher:square",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "square",
+      "width": null
+    },
+    {
+      "id": "signal:RSACypher:sqrin",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "sqrin",
+      "width": null
+    },
+    {
+      "id": "signal:RSACypher:tempin",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "tempin",
+      "width": null
+    },
+    {
+      "id": "signal:RSACypher:tempout",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "tempout",
+      "width": null
+    },
+    {
+      "id": "signal:RSACypher:count",
+      "type": "std_logic_vector(KEYSIZE-1 downto 0)",
+      "name": "count",
+      "width": null
+    },
+    {
+      "id": "signal:RSACypher:multrdy",
+      "type": "std_logic",
+      "name": "multrdy",
+      "width": 1
+    },
+    {
+      "id": "signal:RSACypher:sqrrdy",
+      "type": "std_logic",
+      "name": "sqrrdy",
+      "width": 1
+    },
+    {
+      "id": "signal:RSACypher:bothrdy",
+      "type": "std_logic",
+      "name": "bothrdy",
+      "width": 1
+    },
+    {
+      "id": "signal:RSACypher:multgo",
+      "type": "std_logic",
+      "name": "multgo",
+      "width": 1
+    },
+    {
+      "id": "signal:RSACypher:sqrgo",
+      "type": "std_logic",
+      "name": "sqrgo",
+      "width": 1
+    },
+    {
+      "id": "signal:RSACypher:done",
+      "type": "std_logic",
+      "name": "done",
+      "width": 1
+    },
+    {
+      "id": "instance:RSACypher:modmultiply",
+      "type": "modmult",
+      "name": "modmultiply"
+    },
+    {
+      "id": "instance:RSACypher:modsqr",
+      "type": "modmult",
+      "name": "modsqr"
+    },
+    {
+      "id": "assignment:RSACypher:0",
+      "type": "assignment",
+      "target": "ready",
+      "expression": "done"
+    },
+    {
+      "id": "assignment:RSACypher:1",
+      "type": "assignment",
+      "target": "bothrdy",
+      "expression": "multrdy and sqrrdy"
+    },
+    {
+      "id": "operator:RSACypher:assignment:2:0",
+      "type": "operator",
+      "operator": "and"
+    },
+    {
+      "id": "assignment:RSACypher:2",
+      "type": "assignment",
+      "target": "count",
+      "expression": "(others => '0')"
+    },
+    {
+      "id": "operator:RSACypher:assignment:3:0",
+      "type": "operator",
+      "operator": "compare"
+    },
+    {
+      "id": "assignment:RSACypher:3",
+      "type": "assignment",
+      "target": "done",
+      "expression": "'1'"
+    },
+    {
+      "id": "assignment:RSACypher:4",
+      "type": "assignment",
+      "target": "count",
+      "expression": "'0' & inExp(KEYSIZE-1 downto 1)"
+    },
+    {
+      "id": "operator:RSACypher:assignment:5:0",
+      "type": "operator",
+      "operator": "subtract"
+    },
+    {
+      "id": "assignment:RSACypher:5",
+      "type": "assignment",
+      "target": "done",
+      "expression": "'0'"
+    },
+    {
+      "id": "assignment:RSACypher:6",
+      "type": "assignment",
+      "target": "cypher",
+      "expression": "inExp"
+    },
+    {
+      "id": "assignment:RSACypher:7",
+      "type": "assignment",
+      "target": "cypher",
+      "expression": "tempout"
+    },
+    {
+      "id": "assignment:RSACypher:8",
+      "type": "assignment",
+      "target": "done",
+      "expression": "'1'"
+    },
+    {
+      "id": "assignment:RSACypher:9",
+      "type": "assignment",
+      "target": "count",
+      "expression": "'0' & count(KEYSIZE-1 downto 1)"
+    },
+    {
+      "id": "operator:RSACypher:assignment:10:0",
+      "type": "operator",
+      "operator": "subtract"
+    },
+    {
+      "id": "assignment:RSACypher:10",
+      "type": "assignment",
+      "target": "root",
+      "expression": "(others => '0')"
+    },
+    {
+      "id": "operator:RSACypher:assignment:11:0",
+      "type": "operator",
+      "operator": "compare"
+    },
+    {
+      "id": "assignment:RSACypher:11",
+      "type": "assignment",
+      "target": "modreg",
+      "expression": "(others => '0')"
+    },
+    {
+      "id": "operator:RSACypher:assignment:12:0",
+      "type": "operator",
+      "operator": "compare"
+    },
+    {
+      "id": "assignment:RSACypher:12",
+      "type": "assignment",
+      "target": "modreg",
+      "expression": "inMod"
+    },
+    {
+      "id": "assignment:RSACypher:13",
+      "type": "assignment",
+      "target": "root",
+      "expression": "indata"
+    },
+    {
+      "id": "assignment:RSACypher:14",
+      "type": "assignment",
+      "target": "root",
+      "expression": "square"
+    },
+    {
+      "id": "assignment:RSACypher:15",
+      "type": "assignment",
+      "target": "tempin",
+      "expression": "(others => '0')"
+    },
+    {
+      "id": "operator:RSACypher:assignment:16:0",
+      "type": "operator",
+      "operator": "compare"
+    },
+    {
+      "id": "assignment:RSACypher:16",
+      "type": "assignment",
+      "target": "sqrin",
+      "expression": "(others => '0')"
+    },
+    {
+      "id": "operator:RSACypher:assignment:17:0",
+      "type": "operator",
+      "operator": "compare"
+    },
+    {
+      "id": "assignment:RSACypher:17",
+      "type": "assignment",
+      "target": "modreg",
+      "expression": "(others => '0')"
+    },
+    {
+      "id": "operator:RSACypher:assignment:18:0",
+      "type": "operator",
+      "operator": "compare"
+    },
+    {
+      "id": "assignment:RSACypher:18",
+      "type": "assignment",
+      "target": "tempin",
+      "expression": "indata"
+    },
+    {
+      "id": "assignment:RSACypher:19",
+      "type": "assignment",
+      "target": "modreg",
+      "expression": "inMod"
+    },
+    {
+      "id": "assignment:RSACypher:20",
+      "type": "assignment",
+      "target": "tempin",
+      "expression": "tempout"
+    },
+    {
+      "id": "assignment:RSACypher:21",
+      "type": "assignment",
+      "target": "sqrin",
+      "expression": "square"
+    },
+    {
+      "id": "assignment:RSACypher:22",
+      "type": "assignment",
+      "target": "multgo",
+      "expression": "'0'"
+    },
+    {
+      "id": "assignment:RSACypher:23",
+      "type": "assignment",
+      "target": "multgo",
+      "expression": "'1'"
+    },
+    {
+      "id": "assignment:RSACypher:24",
+      "type": "assignment",
+      "target": "multgo",
+      "expression": "'1'"
+    },
+    {
+      "id": "assignment:RSACypher:25",
+      "type": "assignment",
+      "target": "multgo",
+      "expression": "'0'"
+    },
+    {
+      "id": "process:RSACypher:0",
+      "type": "process",
+      "name": "mngcount",
+      "sensitivity": [
+        "clk",
+        "reset",
+        "done",
+        "ds",
+        "count",
+        "bothrdy"
+      ]
+    },
+    {
+      "id": "process_assignment:RSACypher:0:0",
+      "type": "assignment",
+      "target": "count",
+      "expression": "(others => '0')",
+      "process": "mngcount"
+    },
+    {
+      "id": "process_assignment:RSACypher:0:1",
+      "type": "assignment",
+      "target": "done",
+      "expression": "'1'",
+      "process": "mngcount"
+    },
+    {
+      "id": "process_assignment:RSACypher:0:2",
+      "type": "assignment",
+      "target": "count",
+      "expression": "'0' & inExp(KEYSIZE-1 downto 1)",
+      "process": "mngcount"
+    },
+    {
+      "id": "process_assignment:RSACypher:0:3",
+      "type": "assignment",
+      "target": "done",
+      "expression": "'0'",
+      "process": "mngcount"
+    },
+    {
+      "id": "process_assignment:RSACypher:0:4",
+      "type": "assignment",
+      "target": "cypher",
+      "expression": "inExp",
+      "process": "mngcount"
+    },
+    {
+      "id": "process_assignment:RSACypher:0:5",
+      "type": "assignment",
+      "target": "cypher",
+      "expression": "tempout",
+      "process": "mngcount"
+    },
+    {
+      "id": "process_assignment:RSACypher:0:6",
+      "type": "assignment",
+      "target": "done",
+      "expression": "'1'",
+      "process": "mngcount"
+    },
+    {
+      "id": "process_assignment:RSACypher:0:7",
+      "type": "assignment",
+      "target": "count",
+      "expression": "'0' & count(KEYSIZE-1 downto 1)",
+      "process": "mngcount"
+    },
+    {
+      "id": "process:RSACypher:1",
+      "type": "process",
+      "name": "setupsqr",
+      "sensitivity": [
+        "clk",
+        "reset",
+        "done",
+        "ds"
+      ]
+    },
+    {
+      "id": "process_assignment:RSACypher:1:0",
+      "type": "assignment",
+      "target": "root",
+      "expression": "(others => '0')",
+      "process": "setupsqr"
+    },
+    {
+      "id": "process_assignment:RSACypher:1:1",
+      "type": "assignment",
+      "target": "modreg",
+      "expression": "(others => '0')",
+      "process": "setupsqr"
+    },
+    {
+      "id": "process_assignment:RSACypher:1:2",
+      "type": "assignment",
+      "target": "modreg",
+      "expression": "inMod",
+      "process": "setupsqr"
+    },
+    {
+      "id": "process_assignment:RSACypher:1:3",
+      "type": "assignment",
+      "target": "root",
+      "expression": "indata",
+      "process": "setupsqr"
+    },
+    {
+      "id": "process_assignment:RSACypher:1:4",
+      "type": "assignment",
+      "target": "root",
+      "expression": "square",
+      "process": "setupsqr"
+    },
+    {
+      "id": "process:RSACypher:2",
+      "type": "process",
+      "name": "setupmult",
+      "sensitivity": [
+        "clk",
+        "reset",
+        "done",
+        "ds"
+      ]
+    },
+    {
+      "id": "process_assignment:RSACypher:2:0",
+      "type": "assignment",
+      "target": "tempin",
+      "expression": "(others => '0')",
+      "process": "setupmult"
+    },
+    {
+      "id": "process_assignment:RSACypher:2:1",
+      "type": "assignment",
+      "target": "sqrin",
+      "expression": "(others => '0')",
+      "process": "setupmult"
+    },
+    {
+      "id": "process_assignment:RSACypher:2:2",
+      "type": "assignment",
+      "target": "modreg",
+      "expression": "(others => '0')",
+      "process": "setupmult"
+    },
+    {
+      "id": "process_assignment:RSACypher:2:3",
+      "type": "assignment",
+      "target": "tempin",
+      "expression": "indata",
+      "process": "setupmult"
+    },
+    {
+      "id": "process_assignment:RSACypher:2:4",
+      "type": "assignment",
+      "target": "modreg",
+      "expression": "inMod",
+      "process": "setupmult"
+    },
+    {
+      "id": "process_assignment:RSACypher:2:5",
+      "type": "assignment",
+      "target": "tempin",
+      "expression": "tempout",
+      "process": "setupmult"
+    },
+    {
+      "id": "process_assignment:RSACypher:2:6",
+      "type": "assignment",
+      "target": "sqrin",
+      "expression": "square",
+      "process": "setupmult"
+    },
+    {
+      "id": "process:RSACypher:3",
+      "type": "process",
+      "name": "crypto",
+      "sensitivity": [
+        "clk",
+        "reset",
+        "done",
+        "ds",
+        "count",
+        "bothrdy"
+      ]
+    },
+    {
+      "id": "process_assignment:RSACypher:3:0",
+      "type": "assignment",
+      "target": "multgo",
+      "expression": "'0'",
+      "process": "crypto"
+    },
+    {
+      "id": "process_assignment:RSACypher:3:1",
+      "type": "assignment",
+      "target": "multgo",
+      "expression": "'1'",
+      "process": "crypto"
+    },
+    {
+      "id": "process_assignment:RSACypher:3:2",
+      "type": "assignment",
+      "target": "multgo",
+      "expression": "'1'",
+      "process": "crypto"
+    },
+    {
+      "id": "process_assignment:RSACypher:3:3",
+      "type": "assignment",
+      "target": "multgo",
+      "expression": "'0'",
+      "process": "crypto"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module:RSACypher",
+      "target": "parameter:RSACypher:KEYSIZE",
+      "type": "module_to_parameter"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "port:RSACypher:indata",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "port:RSACypher:inExp",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "port:RSACypher:inMod",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "port:RSACypher:cypher",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "port:RSACypher:clk",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "port:RSACypher:ds",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "port:RSACypher:reset",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "port:RSACypher:ready",
+      "type": "module_to_port"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:modreg",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:root",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:square",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:sqrin",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:tempin",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:tempout",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:count",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:multrdy",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:sqrrdy",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:bothrdy",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:multgo",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:sqrgo",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "signal:RSACypher:done",
+      "type": "module_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "instance:RSACypher:modmultiply",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:tempin",
+      "target": "instance:RSACypher:modmultiply",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:sqrin",
+      "target": "instance:RSACypher:modmultiply",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:modreg",
+      "target": "instance:RSACypher:modmultiply",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:tempout",
+      "target": "instance:RSACypher:modmultiply",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "port:RSACypher:clk",
+      "target": "instance:RSACypher:modmultiply",
+      "type": "port_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:multgo",
+      "target": "instance:RSACypher:modmultiply",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "port:RSACypher:reset",
+      "target": "instance:RSACypher:modmultiply",
+      "type": "port_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:multrdy",
+      "target": "instance:RSACypher:modmultiply",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "instance:RSACypher:modsqr",
+      "type": "module_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:root",
+      "target": "instance:RSACypher:modsqr",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:modreg",
+      "target": "instance:RSACypher:modsqr",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:square",
+      "target": "instance:RSACypher:modsqr",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "port:RSACypher:clk",
+      "target": "instance:RSACypher:modsqr",
+      "type": "port_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:multgo",
+      "target": "instance:RSACypher:modsqr",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "port:RSACypher:reset",
+      "target": "instance:RSACypher:modsqr",
+      "type": "port_to_instance"
+    },
+    {
+      "source": "signal:RSACypher:sqrrdy",
+      "target": "instance:RSACypher:modsqr",
+      "type": "signal_to_instance"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:0",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:0",
+      "target": "port:RSACypher:ready",
+      "type": "assignment_to_port"
+    },
+    {
+      "source": "signal:RSACypher:done",
+      "target": "assignment:RSACypher:0",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:1",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:1",
+      "target": "signal:RSACypher:bothrdy",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:RSACypher:multrdy",
+      "target": "assignment:RSACypher:1",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "signal:RSACypher:sqrrdy",
+      "target": "assignment:RSACypher:1",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:1",
+      "target": "operator:RSACypher:assignment:2:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:2",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:2",
+      "target": "signal:RSACypher:count",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "assignment:RSACypher:2",
+      "target": "operator:RSACypher:assignment:3:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:3",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:3",
+      "target": "signal:RSACypher:done",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:4",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:4",
+      "target": "signal:RSACypher:count",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:inExp",
+      "target": "assignment:RSACypher:4",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:4",
+      "target": "operator:RSACypher:assignment:5:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:5",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:5",
+      "target": "signal:RSACypher:done",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:6",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:6",
+      "target": "port:RSACypher:cypher",
+      "type": "assignment_to_port"
+    },
+    {
+      "source": "port:RSACypher:inExp",
+      "target": "assignment:RSACypher:6",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:7",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:7",
+      "target": "port:RSACypher:cypher",
+      "type": "assignment_to_port"
+    },
+    {
+      "source": "signal:RSACypher:tempout",
+      "target": "assignment:RSACypher:7",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:8",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:8",
+      "target": "signal:RSACypher:done",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:9",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:9",
+      "target": "signal:RSACypher:count",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:RSACypher:count",
+      "target": "assignment:RSACypher:9",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:9",
+      "target": "operator:RSACypher:assignment:10:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:10",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:10",
+      "target": "signal:RSACypher:root",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "assignment:RSACypher:10",
+      "target": "operator:RSACypher:assignment:11:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:11",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:11",
+      "target": "signal:RSACypher:modreg",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "assignment:RSACypher:11",
+      "target": "operator:RSACypher:assignment:12:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:12",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:12",
+      "target": "signal:RSACypher:modreg",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:inMod",
+      "target": "assignment:RSACypher:12",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:13",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:13",
+      "target": "signal:RSACypher:root",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:indata",
+      "target": "assignment:RSACypher:13",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:14",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:14",
+      "target": "signal:RSACypher:root",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:RSACypher:square",
+      "target": "assignment:RSACypher:14",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:15",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:15",
+      "target": "signal:RSACypher:tempin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "assignment:RSACypher:15",
+      "target": "operator:RSACypher:assignment:16:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:16",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:16",
+      "target": "signal:RSACypher:sqrin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "assignment:RSACypher:16",
+      "target": "operator:RSACypher:assignment:17:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:17",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:17",
+      "target": "signal:RSACypher:modreg",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "assignment:RSACypher:17",
+      "target": "operator:RSACypher:assignment:18:0",
+      "type": "assignment_to_operator"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:18",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:18",
+      "target": "signal:RSACypher:tempin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:indata",
+      "target": "assignment:RSACypher:18",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:19",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:19",
+      "target": "signal:RSACypher:modreg",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:inMod",
+      "target": "assignment:RSACypher:19",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:20",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:20",
+      "target": "signal:RSACypher:tempin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:RSACypher:tempout",
+      "target": "assignment:RSACypher:20",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:21",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:21",
+      "target": "signal:RSACypher:sqrin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:RSACypher:square",
+      "target": "assignment:RSACypher:21",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:22",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:22",
+      "target": "signal:RSACypher:multgo",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:23",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:23",
+      "target": "signal:RSACypher:multgo",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:24",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:24",
+      "target": "signal:RSACypher:multgo",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "assignment:RSACypher:25",
+      "type": "module_to_assignment"
+    },
+    {
+      "source": "assignment:RSACypher:25",
+      "target": "signal:RSACypher:multgo",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "process:RSACypher:0",
+      "type": "module_to_process"
+    },
+    {
+      "source": "port:RSACypher:reset",
+      "target": "process:RSACypher:0",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:count",
+      "target": "process:RSACypher:0",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "signal:RSACypher:done",
+      "target": "process:RSACypher:0",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "port:RSACypher:clk",
+      "target": "process:RSACypher:0",
+      "type": "port_to_process"
+    },
+    {
+      "source": "port:RSACypher:ds",
+      "target": "process:RSACypher:0",
+      "type": "port_to_process"
+    },
+    {
+      "source": "port:RSACypher:inExp",
+      "target": "process:RSACypher:0",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:bothrdy",
+      "target": "process:RSACypher:0",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "signal:RSACypher:multgo",
+      "target": "process:RSACypher:0",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "port:RSACypher:indata",
+      "target": "process:RSACypher:0",
+      "type": "port_to_process"
+    },
+    {
+      "source": "port:RSACypher:cypher",
+      "target": "process:RSACypher:0",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:tempout",
+      "target": "process:RSACypher:0",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "process:RSACypher:0",
+      "target": "process_assignment:RSACypher:0:0",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:0:0",
+      "target": "signal:RSACypher:count",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:0",
+      "target": "process_assignment:RSACypher:0:1",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:0:1",
+      "target": "signal:RSACypher:done",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:0",
+      "target": "process_assignment:RSACypher:0:2",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:0:2",
+      "target": "signal:RSACypher:count",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:inExp",
+      "target": "process_assignment:RSACypher:0:2",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "process:RSACypher:0",
+      "target": "process_assignment:RSACypher:0:3",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:0:3",
+      "target": "signal:RSACypher:done",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:0",
+      "target": "process_assignment:RSACypher:0:4",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:0:4",
+      "target": "port:RSACypher:cypher",
+      "type": "assignment_to_port"
+    },
+    {
+      "source": "port:RSACypher:inExp",
+      "target": "process_assignment:RSACypher:0:4",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "process:RSACypher:0",
+      "target": "process_assignment:RSACypher:0:5",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:0:5",
+      "target": "port:RSACypher:cypher",
+      "type": "assignment_to_port"
+    },
+    {
+      "source": "signal:RSACypher:tempout",
+      "target": "process_assignment:RSACypher:0:5",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "process:RSACypher:0",
+      "target": "process_assignment:RSACypher:0:6",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:0:6",
+      "target": "signal:RSACypher:done",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:0",
+      "target": "process_assignment:RSACypher:0:7",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:0:7",
+      "target": "signal:RSACypher:count",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:RSACypher:count",
+      "target": "process_assignment:RSACypher:0:7",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "process:RSACypher:1",
+      "type": "module_to_process"
+    },
+    {
+      "source": "port:RSACypher:reset",
+      "target": "process:RSACypher:1",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:root",
+      "target": "process:RSACypher:1",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "signal:RSACypher:modreg",
+      "target": "process:RSACypher:1",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "port:RSACypher:clk",
+      "target": "process:RSACypher:1",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:done",
+      "target": "process:RSACypher:1",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "port:RSACypher:ds",
+      "target": "process:RSACypher:1",
+      "type": "port_to_process"
+    },
+    {
+      "source": "port:RSACypher:inMod",
+      "target": "process:RSACypher:1",
+      "type": "port_to_process"
+    },
+    {
+      "source": "port:RSACypher:indata",
+      "target": "process:RSACypher:1",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:square",
+      "target": "process:RSACypher:1",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "process:RSACypher:1",
+      "target": "process_assignment:RSACypher:1:0",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:1:0",
+      "target": "signal:RSACypher:root",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:1",
+      "target": "process_assignment:RSACypher:1:1",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:1:1",
+      "target": "signal:RSACypher:modreg",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:1",
+      "target": "process_assignment:RSACypher:1:2",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:1:2",
+      "target": "signal:RSACypher:modreg",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:inMod",
+      "target": "process_assignment:RSACypher:1:2",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "process:RSACypher:1",
+      "target": "process_assignment:RSACypher:1:3",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:1:3",
+      "target": "signal:RSACypher:root",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:indata",
+      "target": "process_assignment:RSACypher:1:3",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "process:RSACypher:1",
+      "target": "process_assignment:RSACypher:1:4",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:1:4",
+      "target": "signal:RSACypher:root",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:RSACypher:square",
+      "target": "process_assignment:RSACypher:1:4",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "process:RSACypher:2",
+      "type": "module_to_process"
+    },
+    {
+      "source": "port:RSACypher:reset",
+      "target": "process:RSACypher:2",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:tempin",
+      "target": "process:RSACypher:2",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "signal:RSACypher:sqrin",
+      "target": "process:RSACypher:2",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "signal:RSACypher:modreg",
+      "target": "process:RSACypher:2",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "port:RSACypher:clk",
+      "target": "process:RSACypher:2",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:done",
+      "target": "process:RSACypher:2",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "port:RSACypher:ds",
+      "target": "process:RSACypher:2",
+      "type": "port_to_process"
+    },
+    {
+      "source": "port:RSACypher:inExp",
+      "target": "process:RSACypher:2",
+      "type": "port_to_process"
+    },
+    {
+      "source": "port:RSACypher:indata",
+      "target": "process:RSACypher:2",
+      "type": "port_to_process"
+    },
+    {
+      "source": "port:RSACypher:inMod",
+      "target": "process:RSACypher:2",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:tempout",
+      "target": "process:RSACypher:2",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "signal:RSACypher:count",
+      "target": "process:RSACypher:2",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "signal:RSACypher:square",
+      "target": "process:RSACypher:2",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "process:RSACypher:2",
+      "target": "process_assignment:RSACypher:2:0",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:2:0",
+      "target": "signal:RSACypher:tempin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:2",
+      "target": "process_assignment:RSACypher:2:1",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:2:1",
+      "target": "signal:RSACypher:sqrin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:2",
+      "target": "process_assignment:RSACypher:2:2",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:2:2",
+      "target": "signal:RSACypher:modreg",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:2",
+      "target": "process_assignment:RSACypher:2:3",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:2:3",
+      "target": "signal:RSACypher:tempin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:indata",
+      "target": "process_assignment:RSACypher:2:3",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "process:RSACypher:2",
+      "target": "process_assignment:RSACypher:2:4",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:2:4",
+      "target": "signal:RSACypher:modreg",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "port:RSACypher:inMod",
+      "target": "process_assignment:RSACypher:2:4",
+      "type": "port_to_assignment"
+    },
+    {
+      "source": "process:RSACypher:2",
+      "target": "process_assignment:RSACypher:2:5",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:2:5",
+      "target": "signal:RSACypher:tempin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:RSACypher:tempout",
+      "target": "process_assignment:RSACypher:2:5",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "process:RSACypher:2",
+      "target": "process_assignment:RSACypher:2:6",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:2:6",
+      "target": "signal:RSACypher:sqrin",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "signal:RSACypher:square",
+      "target": "process_assignment:RSACypher:2:6",
+      "type": "signal_to_assignment"
+    },
+    {
+      "source": "module:RSACypher",
+      "target": "process:RSACypher:3",
+      "type": "module_to_process"
+    },
+    {
+      "source": "port:RSACypher:reset",
+      "target": "process:RSACypher:3",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:multgo",
+      "target": "process:RSACypher:3",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "port:RSACypher:clk",
+      "target": "process:RSACypher:3",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:done",
+      "target": "process:RSACypher:3",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "port:RSACypher:ds",
+      "target": "process:RSACypher:3",
+      "type": "port_to_process"
+    },
+    {
+      "source": "signal:RSACypher:count",
+      "target": "process:RSACypher:3",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "signal:RSACypher:bothrdy",
+      "target": "process:RSACypher:3",
+      "type": "signal_to_process"
+    },
+    {
+      "source": "process:RSACypher:3",
+      "target": "process_assignment:RSACypher:3:0",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:3:0",
+      "target": "signal:RSACypher:multgo",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:3",
+      "target": "process_assignment:RSACypher:3:1",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:3:1",
+      "target": "signal:RSACypher:multgo",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:3",
+      "target": "process_assignment:RSACypher:3:2",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:3:2",
+      "target": "signal:RSACypher:multgo",
+      "type": "assignment_to_signal"
+    },
+    {
+      "source": "process:RSACypher:3",
+      "target": "process_assignment:RSACypher:3:3",
+      "type": "process_to_assignment"
+    },
+    {
+      "source": "process_assignment:RSACypher:3:3",
+      "target": "signal:RSACypher:multgo",
+      "type": "assignment_to_signal"
+    }
+  ]
+}

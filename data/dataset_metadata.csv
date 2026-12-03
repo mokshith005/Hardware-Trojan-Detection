@@ -1,0 +1,5 @@
+benchmark,language,abstraction_level,trojan_effect,activation_mechanism,location,physical_characteristics
+AES-T100,Verilog,RTL,Leak Information,Always on,Processor,Functional
+PIC16F84-T100,Verilog,RTL,Denial of service,Internally conditionally triggered,Processor,Functional
+RS232-T100,Verilog,RTL,Denial of service,Internally conditionally triggered,,Functional
+BasicRSA-T100,VHDL,RTL,Leak Information,Externally User Input,Processor,Functional

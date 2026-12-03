@@ -1,0 +1,13 @@
+FINAL HARDWARE TROJAN DETECTION RESULT
+=============================================
+
+Combined evaluation: 4/4 = 100.00%
+
+AES Clean   -> Clean   : Correct
+AES Trojan  -> Trojan  : Correct
+PIC Clean   -> Clean   : Correct
+PIC Trojan  -> Trojan  : Correct
+
+Note: The 4/4 result is a combined evaluation using
+the original AES-compatible classifier and the
+PIC-specific classifier.
